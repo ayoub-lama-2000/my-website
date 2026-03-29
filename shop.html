@@ -1,0 +1,585 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Auraléa</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/recherche.css">
+    <link rel="stylesheet" href="css/panier.css">
+    <link rel="stylesheet" href="css/footer.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+
+</head>
+
+<body id="top">
+
+<!-- ================= OVERLAY PANIER ================= -->
+<div id="cart-overlay">
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h1>Votre panier</h1>
+            <button id="close-cart" aria-label="Fermer">&times;</button>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">0,00 €</span>
+            </div>
+            <button class="cart-checkout">Paiement</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+<a class="navbar-brand ms-2" href="#">
+       <img src="picturesprojetweb/logo.jpeg" alt="Home" style=width:60px; class="rounded-circle">
+     </a>
+  
+           <a href="index.html" class="navbar-brand">Auraléa</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav mx-auto text-center">
+            <button onclick="location.href='index.html'" class="nav-link">Accueil</button>
+            <button onclick="location.href='shop.html'" class="nav-link active">Boutique</button>
+            <button onclick="location.href='about.html'" class="nav-link">À propos</button>
+            <button onclick="location.href='contact.html'" class="nav-link">Contact</button>
+        </div>
+
+        <div class="navbar-nav ms-lg-auto d-flex flex-row align-items-center gap-2  mt-3 mt-lg-0 ">
+            <button id="search-btn" class="btn btn-outline-light">
+                <i class="bi bi-search"></i>
+            </button>
+
+            <button class="btn btn-outline-light" onclick="window.location.href='login.html'">
+                <i class="bi bi-person"></i>
+            </button>
+
+            <!-- ICÔNE PANIER CONNECTÉE -->
+            <button class="btn btn-outline-light position-relative " id="cart-btn">
+                <i class="bi bi-bag"></i>
+                <span id="cart-count"
+                      class="badge bg-light text-dark position-absolute top-0 start-100 translate-middle">
+                    0
+                </span>
+            </button>
+
+            <button class="btn btn-outline-light" id="darkModeToggle">🌙</button>
+        </div>
+        </div>
+    </div>
+</nav>
+<!-- ================= OVERLAY RECHERCHE ================= -->
+<div id="search-overlay">
+    <div class="search-wrapper">
+
+        <div class="search-box">
+            <input type="search" id="search-input" placeholder="Recherchez sur notre boutique">
+            <i class="bi bi-search search-icon"></i>
+        </div>
+
+        <button id="close-search" aria-label="Fermer">&times;</button>
+
+    </div>
+</div>
+
+<!-- ================= BOUTIQUE ================= -->
+<!-- ================= BOUTIQUE ================= -->
+<section class="py-5">
+    <div class="container">
+
+        <!-- FILTRES -->
+        <div class="filter-buttons mb-5 text-center">
+            <button class="filter-btn active" data-filter="all">All Collections</button>
+            <button class="filter-btn" data-filter="colliers">Colliers</button>
+            <button class="filter-btn" data-filter="boucles">Boucles d’Oreilles</button>
+            <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+            <button class="filter-btn" data-filter="bagues">Bagues</button>
+        </div>
+
+        <!-- ===== TOUS LES PRODUITS DANS UN SEUL CONTENEUR ===== -->
+        <div class="products">
+
+            <div class="product-card" data-category="colliers">
+                <span class="badge green">Colliers</span>
+                <img src="picturesprojetweb/collier8.png">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle5.jpg">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bagues">
+                <span class="badge yellow">bagues</span>
+                <img src="picturesprojetweb/bague1.JPG">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet7.jpeg">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bagues">
+                <span class="badge yellow">bagues</span>
+                <img src="picturesprojetweb/bague2.png">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bagues">
+                <span class="badge yellow">bagues</span>
+                <img src="picturesprojetweb/bague3.JPG">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet1.webp">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="colliers">
+                <span class="badge green">Colliers</span>
+                <img src="picturesprojetweb/collier11.jpg">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet2.webp">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bagues">
+                <span class="badge yellow">Bagues</span>
+                <img src="picturesprojetweb/bague4.jpg">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bagues">
+                <span class="badge yellow">Bague</span>
+                <img src="picturesprojetweb/bague5.jpg">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet4.jpg">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet5.webp">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle1.webp">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="bracelets">
+                <span class="badge pink">Bracelets</span>
+                <img src="picturesprojetweb/bracelet6.jpg">
+                <h3>Bracelet Perles Or</h3>
+                <p>Bracelet ajustable à perles dorées.</p>
+                <div class="price">34.90 €</div>
+                <button class="add-to-cart"
+                    data-id="bracelet-perles-or"
+                    data-title="Bracelet Perles Or"
+                    data-price="34.90"
+                    data-image="picturesprojetweb/bracelet7.jpeg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+
+            <div class="product-card" data-category="colliers">
+                <span class="badge green">Colliers</span>
+                <img src="picturesprojetweb/collier4.webp">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle2.png">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+                        <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle4.jpg">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle7.webp">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="colliers">
+                <span class="badge green">Colliers</span>
+                <img src="picturesprojetweb/collier14.jpg">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle5.jpg">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+            <div class="product-card" data-category="boucles">
+                <span class="badge black">Boucles d’oreilles</span>
+                <img src="picturesprojetweb/boucle5.jpg">
+                <h3>Boucles Lune Argent</h3>
+                <p>Boucles élégantes en argent poli.</p>
+                <div class="price">42.00 €</div>
+                <button class="add-to-cart"
+                    data-id="boucles-lune"
+                    data-title="Boucles Lune Argent"
+                    data-price="42.00"
+                    data-image="picturesprojetweb/boucle5.jpg">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <div class="product-card" data-category="colliers">
+                <span class="badge green">Colliers</span>
+                <img src="picturesprojetweb/collier8.png">
+                <h3>Torque Collier de chasseur de têtes</h3>
+                <p>Torque Collier de chasseur de têtes constitué d'un torque en bronze orné de huit pendentifs gravés d'une spirale et de trois têtes trophées.</p>
+                <div class="price">59.90 €</div>
+                <button class="add-to-cart"
+                    data-id="collier-soleil"
+                    data-title="Collier Soleil Doré"
+                    data-price="59.90"
+                    data-image="picturesprojetweb/collier8.png">
+                    🛒 Ajouter
+                </button>
+            </div>
+
+            <!-- Ajoute ici tous les autres produits de tous les groupes de la même manière -->
+            <!-- Les 2ème, 3ème et 4ème groupes deviennent simplement d'autres .product-card dans ce même conteneur -->
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<!-- ===== Bande services ===== -->
+<section class="footer-services py-4">
+  <div class="container">
+    <div class="row text-center">
+
+      <div class="col-md-3 mb-3">
+        <i class="bi bi-shield-lock fs-2"></i>
+        <h6 class="mt-2">Paiement sécurisé</h6>
+        <p class="small">Commandez en toute sécurité</p>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <i class="bi bi-truck fs-2"></i>
+        <h6 class="mt-2">Livraison rapide</h6>
+        <p class="small">Expédition & livraison rapide</p>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <i class="bi bi-shop fs-2"></i>
+        <h6 class="mt-2">Boutique physique</h6>
+        <p class="small">Tilila – Agadir</p>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <i class="bi bi-headset fs-2"></i>
+        <h6 class="mt-2">Besoin d’un conseil ?</h6>
+        <p class="small">Contactez-nous</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer principal ===== -->
+<footer class="footer-main text-white pt-5">
+  <div class="container">
+    <div class="row">
+
+  <!-- Newsletter -->
+  <div class="col-md-3 mb-4">
+    <h6>Newsletter</h6>
+    <p class="small">
+      Inscrivez-vous et bénéficiez de nos offres exclusives.
+    </p>
+    <form class="d-flex">
+      <input type="email" class="form-control me-2" placeholder="Votre e-mail">
+      <button type="button" class="btn btn-light" onclick="window.location.href='register.html'">S’inscrire</button>
+    </form>
+  </div>
+
+  <!-- Contact -->
+  <div class="col-md-3 mb-4">
+    <h6>Contactez-nous</h6>
+    <ul class="list-unstyled small">
+      <li>
+        <a href="contact.html" class="footer-link">
+          Formulaire de rétractation
+        </a>
+      </li>
+      <li>
+        <a href="contact.html" class="footer-link">Service client</a>
+      </li>
+      <li>
+        <a href="contact.html" class="footer-link">FAQ</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ✅ Navigation (NOUVELLE COLONNE) -->
+  <div class="col-md-3 mb-4">
+    <h6>Navigation</h6>
+    <ul class="list-unstyled small">
+      <li><a href="index.html" class="footer-link">Accueil</a></li>
+      <li><a href="shop.html" class="footer-link">Boutique</a></li>
+      <li><a href="about.html" class="footer-link">À propos</a></li>
+      <li><a href="contact.html" class="footer-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Informations légales -->
+  <div class="col-md-3 mb-4">
+    <h6>Informations légales</h6>
+    <ul class="list-unstyled small">
+      <li><a href="#" class="footer-link">Mentions légales</a></li>
+      <li><a href="#" class="footer-link">Conditions Générales de Vente</a></li>
+      <li><a href="#" class="footer-link">Partenaires</a></li>
+    </ul>
+  </div>
+
+</div>
+
+
+    <hr class="border-secondary">
+
+    <div class="d-flex justify-content-between align-items-center small pb-3">
+      <span>© 2025 AURALÉA — Tous droits réservés</span>
+
+      <div>
+        <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="footer-social"><i class="bi bi-pinterest"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/panier.js"></script>
+<script src="js/recherche.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

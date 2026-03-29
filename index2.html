@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head >
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURALÉA – Bijoux Traditionnels Africains</title>
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/recherche.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+   
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+
+</head>
+
+<body id="top">
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand ms-2" href="#">
+       <img src="picturesprojetweb/logo.jpeg" alt="Home" style=width:60px; class="rounded-circle">
+     </a>
+  
+          <a href="index.html" class="navbar-brand">Auraléa</a>
+          
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav ms-auto text-center">
+                <button onclick="window.location.href='index.html'" class="nav-link active">Accueil</button>
+                <button onclick="window.location.href='shop.html'" class="nav-link ">Boutique</button>
+                <button onclick="window.location.href='about.html'" class="nav-link ">À propos</button>
+                <button onclick="window.location.href='contact.html'" class="nav-link">Contact</button>
+                
+
+                
+            </div>
+        
+        <div class="navbar-nav ms-lg-auto d-flex flex-row align-items-center gap-2  mt-3 mt-lg-0 ">
+
+    <!-- Recherche -->
+          <button id="search-btn" class=" btn btn-outline-light" aria-label="Recherche">
+              <i class="bi bi-search"></i>
+          </button>
+
+    <!-- Compte utilisateur -->
+          <button class="btn btn-outline-light" aria-label="Compte" 
+          onclick="window.location.href='login.html'" class="nav-link active">
+              <i class="bi bi-person"></i>
+          </button>
+
+    <!-- Panier -->
+          <button class="btn btn-outline-light position-relative" aria-label="Panier">
+              <i class="bi bi-bag"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-light text-dark">
+            0
+              </span>
+          </button>
+          <button class="btn btn-outline-light  position-relative" id="darkModeToggle" >
+                          🌙
+                     </button>
+
+    
+      </div>
+    </div>
+    
+
+    </nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-12 position-relative d-flex align-items-center justify-content-center" style="height:85vh;">
+                
+                <img src="picturesprojetweb/11.png" class="w-100 h-100 position-absolute top-0 start-0 object-fit-cover" alt="Bijoux africains">
+
+                <div class="position-relative text-center text-white px-4" style="max-width:70rem;">
+                    <p class="text-uppercase mb-4" style="letter-spacing:3px; color:var(--accent-color);">
+    Héritage • Élégance
+</p>
+
+<h1 class="display-4 mb-4" style="color:rgb(129, 151, 172);">
+    Inspirée par le temps, <br>guidée par le regard.
+</h1>
+
+                    <button onclick="window.location.href='shop.html'"
+                        class="btn btn-primary btn-lg px-5"
+                        style="background-color:var(--primary-color); border-radius:30px;">
+                        Découvrir la collection →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="categories-section container py-5">
+  <h2 class="text-center mb-3" style="font-size: 2rem; color: var(--primary-color);">
+    Nos Collections
+  </h2>
+  <p class="text-center mb-4" style="font-size: 1.2rem; color: #555;">
+    Trouvez le bijou parfait pour toute occasion.
+  </p>
+ <!-- CATEGORY 1 -->
+  <div class="categories-grid">
+    <div class="category-card">
+        <div class="gallery" >
+            <div class="gallery-track">
+                <div class="slide"><img src="picturesprojetweb/collier3.jpg" alt="Colliers" ></div>
+                <div class="slide"><img src="picturesprojetweb/collier4.webp" alt="Colliers" ></div>
+                <div class="slide"><img src="picturesprojetweb/collier6.jpg" alt="Colliers" ></div>
+                <div class="slide"><img src="picturesprojetweb/collier1.jpg" alt="Colliers" ></div>
+
+
+            </div>
+        </div>
+      <h3 class="category-title">Colliers</h3>
+    </div>
+     <!-- CATEGORY 2 -->
+    <div class="category-card">
+      <div class="gallery">
+        <div class="gallery-track">
+          <div class="slide"><img src="picturesprojetweb/s-l1200.jpg" alt="Bracelets"></div>
+          <div class="slide"><img src="picturesprojetweb/bracelet4.jpg" alt="Bracelets"></div>
+        </div>
+      </div>
+      <h3 class="category-title">Bracelets</h3>
+    </div>
+     <!-- CATEGORY 3 -->
+    <div class="category-card">
+      <div class="gallery">
+        <div class="gallery-track">
+          <div class="slide"><img src="picturesprojetweb/boucle2.png" alt="Boucles d'oreilles"></div>
+          <div class="slide"><img src="picturesprojetweb/boucle1.webp" alt="Boucles d'oreilles"></div>
+        </div>
+      </div>
+      <h3 class="category-title">Boucles d'oreilles</h3>
+    </div>
+     <!-- CATEGORY 4 -->
+    <div class="category-card">
+      <div class="gallery">
+        <div class="gallery-track">
+          <div class="slide"><img src="picturesprojetweb/bague2.png" alt="Bagues"></div>
+          <div class="slide"><img src="picturesprojetweb/bague1.JPG" alt="Bagues"></div>
+          <div class="slide"><img src="picturesprojetweb/bague3.JPG" alt="Bagues"></div>
+
+        </div>
+      </div>
+      <h3 class="category-title">Bagues</h3>
+    </div>
+    <!-- Ajoute ou retire des cartes selon tes catégories -->
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="py-5" style="background-color:var(--light-bg);">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+               <img src="picturesprojetweb/femme.jpeg"class="img-fluid rounded">
+            </div>
+
+            <div class="col-lg-5">
+                <h2 class="mb-4" style="color:var(--primary-color);">
+                    Créer avec passion,<br> porteurs d’héritage
+                </h2>
+
+                <p>
+                    Les bijoux AURALÉA sont bien plus que de simples ornements.
+                    Ils incarnent l’histoire, la culture et l’âme de l’Afrique.
+                </p>
+
+                <p>
+                    Chaque pièce est sélectionnée avec soin.  
+    Nous cherchons des bijoux qui racontent une histoire unique.  
+    Chaque détail reflète un savoir-faire authentique.  
+    Le résultat est une élégance intemporelle qui sublime chaque moment.
+                </p>
+
+                <button onclick="window.location.href='about.html'"
+                    class="btn btn-link p-0 text-decoration-none"
+                    style="color:var(--primary-color);">
+                    Découvrir notre histoire →
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white pt-5">
+  <div class="container">
+    <div class="row">
+
+      <!-- Colonne 1 : Identité -->
+      <div class="col-md-4 mb-4">
+        <h5 class="auralea-logo">AURALÉA</h5>
+        <p class="small">
+          L’âme de l’Afrique, façonnée en bijoux.<br>
+          Élégance intemporelle et héritage authentique.
+        </p>
+      </div>
+
+      <!-- Colonne 2 : Navigation -->
+      <div class="col-md-4 mb-4">
+        <h6>Navigation</h6>
+        <ul class="list-unstyled">
+          <li>
+            <a href="#top" class="text-white text-decoration-none">
+              Accueil
+            </a>
+          </li>
+          <li>
+            <a href="shop.html#top" class="text-white text-decoration-none">
+              Boutique
+            </a>
+          </li>
+          <li>
+            <a href="about.html#top" class="text-white text-decoration-none">
+              À propos
+            </a>
+          </li>
+          <li>
+            <a href="contact.html#top" class="text-white text-decoration-none">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3 : Service client -->
+      <div class="col-md-4 mb-4">
+        <h6>Service client</h6>
+        <ul class="list-unstyled small">
+          <li>
+            <a href="livraison.html" class="text-white text-decoration-none">
+              🚚 Livraison rapide
+            </a>
+          </li>
+          <li>
+            <a href="paiement.html" class="text-white text-decoration-none">
+              🔒 Paiement sécurisé
+            </a>
+          </li>
+          <li>
+            <a href="retours.html" class="text-white text-decoration-none">
+              ↩ Retours sous 14 jours
+            </a>
+          </li>
+        </ul>
+
+        <div class="mt-3">
+          <a href="#" class="text-white me-3" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="#" class="text-white me-3" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" class="text-white" aria-label="Pinterest">
+            <i class="bi bi-pinterest"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <div class="text-center pb-3 small">
+      © 2025 AURALÉA — Tous droits réservés.
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script src="js/recherche.js"></script>
+
+
+</body>
+</html>
